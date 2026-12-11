@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Admissions Tracker — Prototype</title>
+<meta name="description" content="Admissions and waitlist tracker prototype: no applicant forgotten, every contact logged.">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">🎒</span><div><h1 data-i18n="title">Admissions Tracker</h1><p data-i18n="subtitle">No applicant forgotten. Every contact logged.</p></div></div>
+  <button id="langBtn" class="ghost" type="button">አማርኛ</button>
+</header>
+
+<div class="banner" data-i18n="demoBanner">Prototype demo — data stays on this device only. Do not enter real children's data until proper accounts/access control exist.</div>
+
+<nav class="tabs" role="tablist">
+  <button data-tab="dashboard" class="active" data-i18n="dashboard">Dashboard</button>
+  <button data-tab="queue" data-i18n="queue">Waitlist queue</button>
+  <button data-tab="followup" ><span data-i18n="followup">Follow-ups</span> <span id="followBadge" class="badge"></span></button>
+  <button data-tab="add" data-i18n="add">Add applicant</button>
+  <button data-tab="data" data-i18n="data">Sample &amp; backup</button>
+</nav>
+
+<main>
+<section id="tab-dashboard">
+  <div id="stats" class="stats"></div>
+  <h2 data-i18n="capacity">Capacity by grade</h2>
+  <p class="muted" data-i18n="capacityHelp">Set spots per grade to see applicants vs spots. Leave blank if unknown.</p>
+  <div id="capacityGrid" class="capacity"></div>
+  <h2 data-i18n="allApplicants">All applicants</h2>
+  <div class="filters">
+    <input id="search" type="search" data-i18n-ph="searchPh" placeholder="Search child, parent, phone…">
+    <select id="filterStatus"><option value="" data-i18n="allStatuses">All statuses</option></select>
+    <select id="filterGrade"><option value="" data-i18n="allGrades">All grades</option></select>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="tab-queue" hidden>
+  <h2 data-i18n="queueTitle">Priority queue</h2>
+  <p class="muted" data-i18n="queueHelp">Transparent score: sibling +30, deposit paid +25, assessment done +20, waiting time up to +25. Earlier application breaks ties. This is a demo rule — the school sets the real one.</p>
+  <div class="filters">
+    <select id="queueGrade"><option value="" data-i18n="allGrades">All grades</option></select>
+    <select id="queueCampus"><option value="" data-i18n="allCampuses">All campuses</option><option>Summit (CMC)</option><option>Lancha</option><option>Vatican</option></select>
+  </div>
+  <div id="queueList"></div>
+</section>
+
+<section id="tab-followup" hidden>
+  <h2 data-i18n="followTitle">Follow-up queue</h2>
+  <p class="muted" data-i18n="followHelp">Red = offered a place but not contacted in 3+ days. Amber = no contact in 7+ days. Log every contact — entries cannot be deleted.</p>
+  <div id="followList"></div>
+</section>
+
+<section id="tab-add" hidden>
+  <h2 data-i18n="addTitle">Add applicant</h2>
+  <form id="addForm">
+    <label><span data-i18n="child">Child name</span>*<input name="child" required></label>
+    <label><span data-i18n="parent">Parent name</span><input name="parent"></label>
+    <label><span data-i18n="phone">Parent phone</span><input name="phone" inputmode="tel" placeholder="+251…"></label>
+    <div class="row">
+      <label><span data-i18n="grade">Grade applying</span><select name="grade" id="gradeSelect"></select></label>
+      <label><span data-i18n="campus">Campus</span><select name="campus"><option>Summit (CMC)</option><option>Lancha</option><option>Vatican</option></select></label>
+    </div>
+    <label><span data-i18n="status">Status</span><select name="status" id="statusSelect"></select></label>
+    <fieldset><legend data-i18n="priorityFactors">Priority factors</legend>
+      <label class="check"><input type="checkbox" name="sibling"> <span data-i18n="sibling">Sibling at school (+30)</span></label>
+      <label class="check"><input type="checkbox" name="deposit"> <span data-i18n="deposit">Deposit paid (+25)</span></label>
+      <label class="check"><input type="checkbox" name="assessment"> <span data-i18n="assessment">Assessment done (+20)</span></label>
+    </fieldset>
+    <label><span data-i18n="notes">Notes</span><textarea name="notes" rows="2"></textarea></label>
+    <button class="primary" type="submit" data-i18n="save">Save applicant</button>
+    <p id="addMsg" role="status"></p>
+  </form>
+</section>
+
+<section id="tab-data" hidden>
+  <h2 data-i18n="sampleTitle">Sample data</h2>
+  <p class="muted" data-i18n="sampleHelp">Load ~30 invented, deliberately messy applicants to try the queue and follow-ups. Flagged SAMPLE and removable.</p>
+  <button id="loadSample" class="primary" type="button" data-i18n="loadSample">Load sample applicants</button>
+  <button id="clearSample" class="ghost" type="button" data-i18n="clearSample">Clear sample data</button>
+  <h2 data-i18n="backupTitle">Backup</h2>
+  <button id="exportJson" class="ghost" type="button">Export JSON</button>
+  <button id="exportCsv" class="ghost" type="button">Export CSV</button>
+  <label class="fileBtn"><span data-i18n="importJson">Import JSON</span><input id="importFile" type="file" accept="application/json" hidden></label>
+  <p class="muted" data-i18n="backupWarn">Exported files contain applicant data — store safely.</p>
+</section>
+</main>
+
+<dialog id="detail"></dialog>
+<footer data-i18n="footer">Prototype for validation — built to show, then fix with real workflow answers.</footer>
+<script src="script.js"></script>
+</body>
+</html>

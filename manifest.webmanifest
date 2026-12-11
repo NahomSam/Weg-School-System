@@ -1,0 +1,1 @@
+{"background_color": "#f2f7f2", "display": "standalone", "icons": [{"sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "name": "School Admissions Tracker", "short_name": "Admissions", "start_url": ".", "theme_color": "#0B6B54"}
