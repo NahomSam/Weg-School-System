@@ -1,16 +1,16 @@
 # School Admissions Tracker (prototype)
 
-A viable prototype for a real problem at an inclusive school in Addis Ababa (MALD School context):
-registration is all physical/paper, staff communicate via Telegram where messages can be deleted
-and denied, and parents promised a place for this semester were never contacted again because
-they were forgotten — no priority list — and had to find other schools last minute.
+A prototype for a common problem at schools in Addis Ababa: registration is all
+physical/paper, staff coordination happens in chat threads with no audit trail, and
+parents promised a place can be forgotten — no priority list — and have to find other
+schools last minute.
 
 **Built to show, then fix.** Validation questions come next; this prototype exists so the
 conversation is concrete.
 
 ## Features
 
-- **Add applicant** — child, parent, phone, grade, campus (Summit CMC / Lancha / Vatican),
+- **Add applicant** — child, parent, phone, grade, campus (multiple campuses supported),
   status (Applied → Assessment → Waitlist → Offered → Accepted → Enrolled / Declined / Withdrawn),
   priority factors (sibling, deposit, assessment), notes. Duplicate warning on same child + parent phone.
 - **Priority / waitlist queue** — sorted with a transparent demo score
@@ -27,11 +27,11 @@ conversation is concrete.
   forgotten promised places), flagged SAMPLE, one-tap clear.
 - **Export CSV/JSON, import JSON** backup.
 
-## Demo instructions (showing the friend)
+## Demo instructions
 
 1. Open the page → **Sample & backup → Load sample applicants**.
 2. **Dashboard** — counts and capacity at a glance.
-3. **Follow-ups** — red/amber forgotten parents, the exact failure she described.
+3. **Follow-ups** — red/amber forgotten parents.
 4. Tap an applicant → log a contact → show it can't be deleted.
 5. **Waitlist queue** — who is next, and *why* (score breakdown on every card).
 6. Toggle **አማርኛ**.
@@ -40,7 +40,7 @@ conversation is concrete.
 
 Registration flow step-by-step; where paper goes and who holds the list; applicants vs spots
 per semester; how priority is really decided; what happened with forgotten parents; what goes
-via Telegram and an example of delete-and-deny; parent email vs phone/Telegram; who approves a
+via chat and where the audit trail breaks down; parent email vs phone/Telegram; who approves a
 new system and would they pay; who enters data daily; phones/computers/internet at the desk;
 the one fix staff would pick first.
 
@@ -62,7 +62,3 @@ data into this prototype.
 
 `index.html`, `styles.css`, `script.js`, `icon.svg`, `manifest.webmanifest`, `sw.js`, this README.
 Vanilla HTML/CSS/JS, no build step, no dependencies.
-
-## MALD colour skin (2026-12-11, reversible)
-Palette from maldschool.com: deep green #0B6B54 (header/primary buttons), logo purple #CE33EA used sparingly (header accent strip; darkened #9E1FB8 for active tab/score pill/queue position for contrast), light green #E6F7E6 pills, beige #CBBFAE card edge, white cards. Header logo hotlinks https://www.maldschool.com/mald-logo.png for demo only — replace with permission/own asset before real use.
-Backtrack: restore styles.css.bak -> styles.css, index.html.bak -> index.html, and ~/workspace/school-admissions-preview.html.bak -> preview.
