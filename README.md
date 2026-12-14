@@ -1,4 +1,4 @@
-# School Admissions Tracker (prototype)
+# Weg School System — admissions prototype
 
 A prototype for a common problem at schools in Addis Ababa: registration is all
 physical/paper, staff coordination happens in chat threads with no audit trail, and
